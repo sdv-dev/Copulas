@@ -60,14 +60,14 @@ class Independence(Bivariate):
         """Compute the conditional probability of one event conditiones to the other.
 
         In the case of the independence copula, due to C(u,v) = u*v, we have that
-        F(u|v) = dC/du = v.
+        F(u|v) = dC/dv = u.
 
         Args:
             X()
 
         """
-        _, V = split_matrix(X)
-        return V
+        U, _ = split_matrix(X)
+        return U
 
     def percent_point(self, y, V):
         """Compute the inverse of conditional cumulative distribution :math:`F(u|v)^-1`.

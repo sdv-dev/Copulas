@@ -105,9 +105,9 @@ class Gumbel(Bivariate):
 
         The partial derivative of the copula(CDF) is the conditional CDF.
 
-        .. math:: F(v|u) = \frac{\partial C(u,v)}{\partial u} =
-            C(u,v)\frac{((-\ln u)^{\theta} + (-\ln v)^{\theta})^{\frac{1}{\theta} - 1}}
-            {\theta(- \ln u)^{1 -\theta}}
+        .. math:: F(u|v) = \frac{\partial C(u,v)}{\partial v} =
+            C(u,v)\frac{((-\ln u)^{\theta} + (-\ln v)^{\theta})^{\frac{1}{\theta} - 1}
+            (- \ln v)^{\theta - 1}}{v}
 
         Args:
             X (np.ndarray)
@@ -122,7 +122,7 @@ class Gumbel(Bivariate):
         U, V = split_matrix(X)
 
         if self.theta == 1:
-            return V
+            return U
 
         else:
             t1 = np.power(-np.log(U), self.theta)

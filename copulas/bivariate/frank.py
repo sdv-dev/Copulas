@@ -107,7 +107,7 @@ class Frank(Bivariate):
         self.check_fit()
 
         if self.theta == 0:
-            return V
+            return y
 
         else:
             return super().percent_point(y, V)
@@ -117,8 +117,8 @@ class Frank(Bivariate):
 
         The partial derivative of the copula(CDF) is the conditional CDF.
 
-        .. math:: F(v|u) = \frac{\partial}{\partial u}C(u,v) =
-            \frac{g(u)g(v) + g(v)}{g(u)g(v) + g(1)}
+        .. math:: F(u|v) = \frac{\partial}{\partial v}C(u,v) =
+            \frac{g(u)g(v) + g(u)}{g(u)g(v) + g(1)}
 
         Args:
             X (np.ndarray)
@@ -133,7 +133,7 @@ class Frank(Bivariate):
         U, V = split_matrix(X)
 
         if self.theta == 0:
-            return V
+            return U
 
         else:
             num = self._g(U) * self._g(V) + self._g(U)

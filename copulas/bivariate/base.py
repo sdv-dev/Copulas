@@ -315,10 +315,10 @@ class Bivariate(object):
 
         The partial derivative of the copula(CDF) is the conditional CDF.
 
-         .. math:: F(v|u) = \frac{\partial C(u,v)}{\partial u}
+         .. math:: F(u|v) = \frac{\partial C(u,v)}{\partial v}
 
         The base class provides a finite difference approximation of the
-        partial derivative of the CDF with respect to u.
+        partial derivative of the CDF with respect to v.
 
         Args:
             X(np.ndarray)
