@@ -49,3 +49,20 @@ class TestIndependence(TestCase):
 
         # Check
         (result == expected_result).all().all()
+
+    def test_partial_derivative(self):
+        """partial_derivative returns the first column, matching F(u|v) = dC/dv = u."""
+        # Setup
+        instance = Independence()
+        instance.fitted = True
+        U = np.array([0.1, 0.4, 0.7])
+        V = np.array([0.2, 0.5, 0.8])
+        X = np.column_stack((U, V))
+
+        # Run
+        result = instance.partial_derivative(X)
+        base_result = super(Independence, instance).partial_derivative(X)
+
+        # Check
+        assert (result == U).all()
+        assert np.isclose(result, base_result, rtol=0.01).all()

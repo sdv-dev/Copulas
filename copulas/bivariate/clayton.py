@@ -121,8 +121,8 @@ class Clayton(Bivariate):
 
         The partial derivative of the copula(CDF) is the conditional CDF.
 
-        .. math:: F(v|u) = \frac{\partial C(u,v)}{\partial u} =
-            u^{- \theta - 1}(u^{-\theta} + v^{-\theta} - 1)^{-\frac{\theta+1}{\theta}}
+        .. math:: F(u|v) = \frac{\partial C(u,v)}{\partial v} =
+            v^{- \theta - 1}(u^{-\theta} + v^{-\theta} - 1)^{-\frac{\theta+1}{\theta}}
 
         Args:
             X (np.ndarray)
